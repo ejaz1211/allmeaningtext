@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meaning In Text | WYLL Meaning & Text Slang Decoder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00BCD4;
+            --primary-dark: #0097A7;
+            --primary-light: #4DD0E1;
+            --secondary: #FF4081;
+            --secondary-dark: #F50057;
+            --secondary-light: #FF80AB;
+            --accent: #7C4DFF;
+            --accent-dark: #651FFF;
+            --dark: #263238;
+            --dark-light: #37474F;
+            --light: #ECEFF1;
+            --gray: #78909C;
+            --gray-light: #B0BEC5;
+            --white: #FFFFFF;
+            --message-out: #E3F2FD;
+            --message-in: #F5F5F5;
+            --shadow: 0 20px 40px rgba(0, 188, 212, 0.15);
+            --shadow-heavy: 0 30px 60px rgba(0, 188, 212, 0.25);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 32px;
+            --border-radius-sm: 20px;
+            --border-radius-round: 60px;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--light) 0%, #FFFFFF 100%);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        
+        h1 {
+            font-size: 4.2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 3rem;
+            color: var(--dark);
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 5px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 42px;
+            border-radius: var(--border-radius-round);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .btn:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s;
+        }
+        
+        .btn:hover:after {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.5);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(255, 64, 129, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.5);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(124, 77, 255, 0.4);
+        }
+        
+        .btn-accent:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(124, 77, 255, 0.5);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.25rem;
+            color: var(--gray);
+        }
+        
+        /* Floating Messages */
+        .floating-message {
+            position: absolute;
+            background: var(--white);
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-soft);
+            animation: floatMessage 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .floating-message:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-message:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            background: var(--secondary-light);
+            color: var(--white);
+            border-color: var(--secondary);
+            animation-delay: 1s;
+        }
+        
+        .floating-message:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            background: var(--accent-light);
+            color: var(--white);
+            border-color: var(--accent);
+            animation-delay: 2s;
+        }
+        
+        .floating-message:nth-child(4) {
+            bottom: 25%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+        
+        @keyframes floatMessage {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: 2px solid var(--primary-light);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            transform: rotate(-5deg);
+            transition: var(--transition);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(0deg) scale(1.1);
+        }
+        
+        .logo-text {
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+        
+        .logo-text span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            font-weight: 600;
+            color: var(--dark);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 200px 0 120px;
+            background: linear-gradient(135deg, rgba(0, 188, 212, 0.05) 0%, rgba(255, 64, 129, 0.05) 50%, rgba(124, 77, 255, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero:after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 64, 129, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            flex: 1;
+        }
+        
+        .hero h1 {
+            margin-bottom: 1.8rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: var(--dark);
+        }
+        
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            color: white;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-block;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 50px;
+            margin: 40px 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .chat-mockup {
+            background: var(--white);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: var(--shadow-heavy);
+            border: 4px solid var(--primary-light);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+        
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .chat-info {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .chat-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        .chat-status {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .message-row.incoming {
+            justify-content: flex-start;
+        }
+        
+        .message-row.outgoing {
+            justify-content: flex-end;
+        }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-size: 1rem;
+            position: relative;
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .message-row.incoming .message-bubble {
+            background: var(--message-in);
+            border-bottom-left-radius: 5px;
+            color: var(--dark);
+        }
+        
+        .message-row.outgoing .message-bubble {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .highlight-message {
+            background: var(--secondary-light);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        /* Quick Answer Box */
+        .quick-answer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--border-radius);
+            padding: 50px;
+            color: white;
+            margin-top: 50px;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .quick-answer h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .answer-item {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .answer-label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .answer-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .answer-tip {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        /* Features Section */
+        .features {
+            background: var(--white);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 35px;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 45px 35px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            margin-bottom: 0;
+        }
+        
+        /* Intro Section */
+        .intro-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .intro-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 60px 60px;
+        }
+        
+        .intro-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .intro-content {
+            flex: 1;
+        }
+        
+        .intro-content h2 {
+            color: white;
+        }
+        
+        .intro-content h2:after {
+            background: white;
+        }
+        
+        .intro-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+        }
+        
+        .intro-highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-weight: 700;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .intro-quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            border-left: 4px solid white;
+            padding-left: 30px;
+            margin: 30px 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .intro-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .chat-icon-large {
+            font-size: 10rem;
+            color: var(--secondary);
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.3));
+            animation: chatFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes chatFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        
+        /* Meaning Sections */
+        .meaning-section {
+            background: var(--white);
+        }
+        
+        .meaning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .meaning-card {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .meaning-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .meaning-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .meaning-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .meaning-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .example-box {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--gray-light);
+        }
+        
+        .example-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .example-chat {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .example-message {
+            background: var(--message-in);
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            font-size: 0.95rem;
+        }
+        
+        .example-message.highlight {
+            background: var(--primary-light);
+            color: white;
+        }
+        
+        .platform-section {
+            margin-top: 60px;
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .platform-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .platform-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .platform-card h4 {
+            margin-bottom: 10px;
+        }
+        
+        .platform-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .platform-example {
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Comparison Table */
+        .comparison-section {
+            background: var(--light);
+        }
+        
+        .comparison-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .table-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 700;
+            padding: 20px;
+        }
+        
+        .table-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .table-row:nth-child(even) {
+            background: var(--light);
+        }
+        
+        .table-term {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .table-meaning {
+            color: var(--dark);
+        }
+        
+        .table-tone {
+            color: var(--secondary);
+        }
+        
+        .table-usage {
+            color: var(--gray);
+        }
+        
+        /* Response Tips */
+        .response-section {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            color: var(--dark);
+        }
+        
+        .response-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .response-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .response-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .response-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+        
+        .response-card h4 {
+            margin-bottom: 15px;
+        }
+        
+        .response-example {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 16px;
+            margin-top: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: var(--white);
+        }
+        
+        .faq-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+        
+        .faq-item {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover {
+            box-shadow: var(--shadow);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        .faq-question i {
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .faq-answer {
+            margin-top: 20px;
+            color: var(--gray);
+            line-height: 1.8;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.2) 0%, transparent 30%);
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section h2:after {
+            background: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--gray-light);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+        
+        .footer-links i {
+            width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-container, .intro-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.3rem;
+            }
+            
+            h2:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .chat-mockup {
+                margin: 0 auto;
+            }
+            
+            .table-header, .table-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                box-shadow: var(--shadow-heavy);
+                gap: 15px;
+                border-top: 2px solid var(--primary-light);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .features-grid, .meaning-grid, .response-grid, .platform-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-answer {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .btn {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating messages decoration -->
+    <div class="floating-message">wyll?</div>
+    <div class="floating-message">wyd?</div>
+    <div class="floating-message">hmu</div>
+    <div class="floating-message">lol</div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <div class="logo-text">Meaning<span>In Text</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#quick-answer">Quick Answer</a></li>
+                <li><a href="#meanings">Meanings</a></li>
+                <li><a href="#platforms">Platforms</a></li>
+                <li><a href="#how-to-respond">How to Respond</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#cta" class="btn btn-primary">Decode Slang</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-highlight">
+                    <i class="fas fa-crown"></i> Text Slang Decoder
+                </div>
+                <h1>Meaning In Text: Your Ultimate Guide to WYLL & Modern Slang</h1>
+                <p>Welcome to <span class="hero-highlight" style="background: var(--secondary); color: white;">Meaning In Text</span>, where decoding modern texting slang becomes simple. You're texting someone, the conversation is flowing normally, and then they suddenly reply with "wyll?" If you've never seen it before, it can feel confusing or even cryptic. That's why understanding the <a href="https://allmeaningintext.com/wyll-meaning-in-text/" style="color: var(--primary-dark); font-weight: 700; text-decoration: underline;">WYLL meaning in text</a> matters—modern texting slang evolves quickly, and short abbreviations often carry meanings that depend heavily on context and tone.</p>
+                <p>From Snapchat to Instagram, learn exactly what WYLL means, how to respond, and decode 20+ other essential texting abbreviations.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Slang Terms</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Platforms</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Conversations</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#quick-answer" class="btn btn-primary">
+                        <i class="fas fa-compass"></i> Quick Answer
+                    </a>
+                    <a href="#meanings" class="btn btn-outline">
+                        <i class="fas fa-book-open"></i> All Meanings
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="chat-mockup">
+                    <div class="chat-header">
+                        <div class="chat-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="chat-info">
+                            <div class="chat-name">Alex</div>
+                            <div class="chat-status">online now</div>
+                        </div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message-row incoming">
+                            <div class="message-bubble">
+                                Hey, we've been talking all night lol
+                                <div class="message-time">10:42 PM</div>
+                            </div>
+                        </div>
+                        <div class="message-row outgoing">
+                            <div class="message-bubble">
+                                yeah fr
+                                <div class="message-time">10:43 PM</div>
+                            </div>
+                        </div>
+                        <div class="message-row incoming">
+                            <div class="message-bubble" style="background: var(--secondary-light); color: white; font-weight: 700;">
+                                wyll
+                                <div class="message-time" style="color: rgba(255,255,255,0.7);">10:43 PM</div>
+                            </div>
+                        </div>
+                        <div class="message-row outgoing">
+                            <div class="message-bubble">
+                                lol just me, check my pic
+                                <div class="message-time">10:44 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Answer Box -->
+    <section class="quick-answer" id="quick-answer">
+        <div class="container">
+            <h3>📱 Quick Answer: WYLL Meaning In Text</h3>
+            <div class="answer-grid">
+                <div class="answer-item">
+                    <span class="answer-label">Abbreviation</span>
+                    <span class="answer-value">WYLL</span>
+                </div>
+                <div class="answer-item">
+                    <span class="answer-label">Most Common Meaning</span>
+                    <span class="answer-value">What You Look Like</span>
+                </div>
+                <div class="answer-item">
+                    <span class="answer-label">Other Meanings</span>
+                    <span class="answer-value">What You Like / Will (typo)</span>
+                </div>
+                <div class="answer-item">
+                    <span class="answer-label">Tone</span>
+                    <span class="answer-value">Curious, casual, flirty</span>
+                </div>
+                <div class="answer-item">
+                    <span class="answer-label">Commonly Used On</span>
+                    <span class="answer-value">Snapchat, Instagram, iMessage</span>
+                </div>
+                <div class="answer-item">
+                    <span class="answer-label">Quick Tip</span>
+                    <span class="answer-value">Usually asking about appearance or photos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Meaning In Text?</h2>
+                <p>Your ultimate resource for decoding modern texting slang and abbreviations with confidence.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Instant Decoder</h3>
+                    <p>Quickly understand what any text abbreviation means with our comprehensive database of modern slang terms.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Context Matters</h3>
+                    <p>Learn how tone, timing, and platform affect meaning so you never misinterpret a message again.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-reply"></i>
+                    </div>
+                    <h3>Response Guides</h3>
+                    <p>Get example responses for every situation—casual, flirty, professional, or when you want to set boundaries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <div class="container intro-container">
+            <div class="intro-content">
+                <h2>What Does WYLL Mean In Text?</h2>
+                <p>The abbreviation WYLL most commonly means <span class="intro-highlight">"What you look like."</span> It's typically used when someone wants to know a person's appearance, often in online chats where people haven't seen each other yet.</p>
+                <p>Like many texting abbreviations, WYLL can technically have multiple interpretations depending on context, but the appearance-related meaning is by far the dominant and widely recognized usage.</p>
+                <div class="intro-quote">
+                    "You're texting someone, the conversation is flowing normally, and then they suddenly reply with 'wyll?' If you've never seen it before, it can feel confusing or even cryptic."
+                </div>
+                <a href="#meanings" class="btn btn-primary" style="background: white; color: var(--primary); margin-top: 30px;">
+                    <i class="fas fa-arrow-down"></i> Explore All Meanings
+                </a>
+            </div>
+            <div class="intro-image">
+                <div class="chat-icon-large">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meanings Section -->
+    <section class="meaning-section" id="meanings">
+        <div class="container">
+            <div class="section-title">
+                <h2>All WYLL Meanings Explained</h2>
+                <p>From most common to rare interpretations, here's everything WYLL can mean in text conversations.</p>
+            </div>
+            
+            <div class="meaning-grid">
+                <div class="meaning-card" style="border-left-color: var(--primary);">
+                    <div class="meaning-icon" style="background: var(--primary);">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Most Common: "What You Look Like"</h3>
+                    <p>Used when someone wants to see a photo, understand someone's appearance, or move a conversation toward visuals.</p>
+                    <div class="example-box">
+                        <div class="example-title">Chat Example</div>
+                        <div class="example-chat">
+                            <div class="example-message">We've been talking all night lol</div>
+                            <div class="example-message">yeah fr</div>
+                            <div class="example-message highlight">wyll</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meaning-card" style="border-left-color: var(--secondary);">
+                    <div class="meaning-icon" style="background: var(--secondary);">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Common: "What You Like"</h3>
+                    <p>Used in getting-to-know-you conversations about interests or preferences.</p>
+                    <div class="example-box">
+                        <div class="example-title">Chat Example</div>
+                        <div class="example-chat">
+                            <div class="example-message">I'm into music and art</div>
+                            <div class="example-message">nice wyll</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meaning-card" style="border-left-color: var(--accent);">
+                    <div class="meaning-icon" style="background: var(--accent);">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3>Less Common: "Will" (Typo)</h3>
+                    <p>Usually accidental or shorthand in predictive texting when typing quickly.</p>
+                    <div class="example-box">
+                        <div class="example-title">Chat Example</div>
+                        <div class="example-chat">
+                            <div class="example-message">wyll you be there</div>
+                            <div class="example-message">yeah</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Section -->
+    <section class="platform-section" id="platforms">
+        <div class="container">
+            <div class="section-title">
+                <h2>WYLL Meaning By Platform</h2>
+                <p>How WYLL is used differently across social media and messaging apps.</p>
+            </div>
+            
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-snapchat"></i>
+                    </div>
+                    <h4>Snapchat</h4>
+                    <p>Very common where photos are central. Often used before requesting snaps.</p>
+                    <div class="platform-example">we should snap wyll</div>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h4>TikTok</h4>
+                    <p>Appears in DMs or comments when users interact privately.</p>
+                    <div class="platform-example">you seem chill wyll</div>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h4>Instagram</h4>
+                    <p>Used in DMs when profiles lack clear photos.</p>
+                    <div class="platform-example">can't see pics wyll</div>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <h4>iMessage / Texting</h4>
+                    <p>Used in early conversations or dating context.</p>
+                    <div class="platform-example">we texting all night wyll</div>
+                </div>
+                
+                <div class="platform-card">
+                    <div class="platform-icon">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h4>Discord / Gaming</h4>
+                    <p>Less frequent; used when players discuss identity.</p>
+                    <div class="platform-example">new member wyll</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>WYLL vs Similar Slang</h2>
+                <p>Don't confuse WYLL with these other common text abbreviations.</p>
+            </div>
+            
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div>Term</div>
+                    <div>Meaning</div>
+                    <div>Tone</div>
+                    <div>When To Use</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-term">WYLL</div>
+                    <div class="table-meaning">What you look like</div>
+                    <div class="table-tone">Curious / flirty</div>
+                    <div class="table-usage">Asking appearance</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-term">WYA</div>
+                    <div class="table-meaning">Where you at</div>
+                    <div class="table-tone">Casual</div>
+                    <div class="table-usage">Asking location</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-term">WYD</div>
+                    <div class="table-meaning">What you doing</div>
+                    <div class="table-tone">Casual</div>
+                    <div class="table-usage">Asking activity</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-term">HMU</div>
+                    <div class="table-meaning">Hit me up</div>
+                    <div class="table-tone">Friendly</div>
+                    <div class="table-usage">Invitation to message</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-term">ISTG</div>
+                    <div class="table-meaning">I swear to god</div>
+                    <div class="table-tone">Emphatic</div>
+                    <div class="table-usage">Expressing frustration</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-term">SMH</div>
+                    <div class="table-meaning">Shaking my head</div>
+                    <div class="table-tone">Disappointed</div>
+                    <div class="table-usage">Reacting to something</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Response Tips Section -->
+    <section class="response-section" id="how-to-respond">
+        <div class="container">
+            <div class="section-title">
+                <h2>How To Respond To WYLL</h2>
+                <p>Choose the perfect response based on your comfort level and the conversation tone.</p>
+            </div>
+            
+            <div class="response-grid">
+                <div class="response-card">
+                    <div class="response-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h4>Casual Replies</h4>
+                    <p>Light and neutral tone for friendly conversations.</p>
+                    <div class="response-example">"lol just me"</div>
+                    <div class="response-example">"check my pic"</div>
+                    <div class="response-example">"same as profile"</div>
+                </div>
+                
+                <div class="response-card">
+                    <div class="response-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Friendly Replies</h4>
+                    <p>Open and comfortable tone for ongoing chats.</p>
+                    <div class="response-example">"I look like my profile pic haha"</div>
+                    <div class="response-example">"I'll send one"</div>
+                    <div class="response-example">"nothing special"</div>
+                </div>
+                
+                <div class="response-card">
+                    <div class="response-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Professional / Safe</h4>
+                    <p>Useful when you prefer to set boundaries.</p>
+                    <div class="response-example">"I prefer not to share photos right away"</div>
+                    <div class="response-example">"My profile picture is current"</div>
+                    <div class="response-example">"I'm more comfortable chatting first"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about WYLL and text slang.</p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What does wyll mean in text stand for?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        It most commonly stands for "What you look like," asking about someone's appearance or requesting a photo.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is WYLL rude?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Not inherently. It can feel abrupt depending on timing and relationship, but generally it's just casual curiosity.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is WYLL used in dating chats?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, it's very common when people are getting to know each other visually. Often used on dating apps and social media DMs.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Does WYLL always mean appearance?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Almost always. Other meanings exist (what you like, will) but they're uncommon compared to the appearance-related meaning.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is WYLL safe to reply to?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, but you should only share photos if you're comfortable. You can always politely decline or change the subject.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How can I tell if WYLL is flirty?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Look at context: late-night chats, compliments before asking, or using "tho" (like "wyll tho") often indicates flirty intent.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2>Never Get Confused By Text Slang Again</h2>
+            <p>Join thousands of users who've mastered modern texting abbreviations. Decode WYLL and 20+ other terms with confidence.</p>
+            <div class="cta-buttons">
+                <a href="#quick-answer" class="btn btn-outline" style="background: white; color: var(--primary); border: none;">
+                    <i class="fas fa-search"></i> Quick Reference
+                </a>
+                <a href="#meanings" class="btn btn-primary" style="background: var(--secondary);">
+                    <i class="fas fa-book-open"></i> All Meanings
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Meaning In Text</h3>
+                    <p>Your ultimate resource for decoding modern texting slang and abbreviations. Understand what people really mean in chats, DMs, and texts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-reddit"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Popular Slang</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> WYLL Meaning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> SMH Meaning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> WYD Meaning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> ISTG Meaning</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> HMU Meaning</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>By Platform</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Snapchat Slang</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> TikTok Slang</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Instagram Slang</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Discord Slang</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Texting Slang</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#quick-answer"><i class="fas fa-chevron-right"></i> Quick Answer</a></li>
+                        <li><a href="#meanings"><i class="fas fa-chevron-right"></i> All Meanings</a></li>
+                        <li><a href="#platforms"><i class="fas fa-chevron-right"></i> By Platform</a></li>
+                        <li><a href="#how-to-respond"><i class="fas fa-chevron-right"></i> How to Respond</a></li>
+                        <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Meaning In Text | The Ultimate Text Slang Decoder. All rights reserved.</p>
+                <p>Decode modern conversations with confidence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    document.getElementById('navLinks').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
